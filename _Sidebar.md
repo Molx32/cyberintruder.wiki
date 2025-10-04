@@ -1,5 +1,5 @@
 **Tools installation**
-* [[Kikouns1|Tools-Web]]
+* [Kikouns1|Tools-Web]
 * [[Kikouns2|Tools-Infra]]
 
 **Methodology**
