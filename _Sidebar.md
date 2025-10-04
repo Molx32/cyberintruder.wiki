@@ -1,5 +1,5 @@
 **Tools installation**
-* [[Page1|Tools-Web]]
+* [[Web|Tools-Web]]
 * [[Tools-Web|Page2]]
 * [[Tools-Web]]
 
