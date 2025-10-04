@@ -5,3 +5,17 @@ rsync rsync://10.129.101.0/ --list-only
 # List files in share
 rsync rsync://10.129.101.0/<share_name> --list-only
 ```
+
+### ldap
+```
+ldapdomaindump — ldapdomaindump -u user -p pass dc-ip . 
+windapsearch — windapsearch -h dc.example.com -u 'domain\\user' -p 'Passw0rd' . 
+enum4linux — enum4linux -a target . 
+nmap (LDAP NSE) — nmap -p 389 --script ldap-search,ldap-rootdse target . 
+SharpHound (BloodHound collector) — run SharpHound to collect LDAP data for BloodHound ingestion.
+
+# Using windapsearch
+windapsearch -m users --dc 10.129.234.71 --port 389 --full
+# Enumerate retrieve all users description to find sensitive info, and send it to AI
+windapsearch -m users --dc 10.129.234.71 --port 389 --full | grep -E "^description"
+```
