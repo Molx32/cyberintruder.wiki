@@ -18,4 +18,6 @@ SharpHound (BloodHound collector) — run SharpHound to collect LDAP data for Bl
 windapsearch -m users --dc 10.129.234.71 --port 389 --full
 # Enumerate retrieve all users description to find sensitive info, and send it to AI
 windapsearch -m users --dc 10.129.234.71 --port 389 --full | grep -E "^description"
+# Get all objects, not only users, to find other account to authenticate against
+windapsearch -m custom --dc 10.129.234.71 --port 389 --filter "(objectClass=*)" --attrs dn
 ```
