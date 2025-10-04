@@ -21,3 +21,9 @@ windapsearch -m users --dc 10.129.234.71 --port 389 --full | grep -E "^descripti
 # Get all objects, not only users, to find other account to authenticate against
 windapsearch -m custom --dc 10.129.234.71 --port 389 --filter "(objectClass=*)" --attrs dn
 ```
+
+### Compromise users
+```
+# Password reset
+smbpasswd -U BABY/caroline.robinson -r baby.vl
+```
