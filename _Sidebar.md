@@ -1,4 +1,8 @@
-* [Home](Home)
+**Tools installation**
+* [Web](Tools-Web)
+* [Infra](Tools-Infra)
+
+**Methodology**
 * [Web](Web)
 * [Infra](Infra)
   * [Linux](Infra/Linux)
