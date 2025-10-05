@@ -1,3 +1,15 @@
+# Anonymous
+## NXC Cheat sheet
+```
+# Enumerate shares as Guest
+nxc smb <target> -u 'Guest' -p '' --shares
+
+# List files in share (TODO)
+nxc smb 10.10.10.10 -u 'Guest' -p '' -M spider_plus
+nxc smb 10.10.10.10 -u 'Guest' -p '' -M spider_plus -o DOWNLOAD_FLAG=True
+nxc smb 172.16.251.152 -u 'Guest' -p pass --get-file \\Windows\\Temp\\whoami.txt /tmp/whoami.txt
+```
+
 ### Rsync (871)
 ```
 # Retrieve shares
