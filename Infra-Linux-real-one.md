@@ -3,6 +3,12 @@
 ```
 # Enumerate shares as Guest
 nxc smb <target> -u 'Guest' -p '' --shares
+# List/download all files of all shares
+nxc smb <target> -u 'Guest' -p '' -M spider_plus
+nxc smb <target> -u 'Guest' -p '' -M spider_plus -o DOWNLOAD_FLAG=True
+# Get a specific file
+nxc smb 172.16.251.152 -u user -p pass --get-file \\<target>\\ShareName\\filename.ext /tmp/whoami.txt
+nxc smb <target> -u "Guest" -p '' --get-file '\\file.txt' /tmp/file.txt --share <share>
 
 # List files in share (TODO)
 nxc smb 10.10.10.10 -u 'Guest' -p '' -M spider_plus
