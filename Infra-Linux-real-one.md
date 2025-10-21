@@ -21,6 +21,9 @@ nxc smb <target> -u "Guest" -p '' --get-file '\\file.txt' /tmp/file.txt --share 
 nxc smb 10.10.10.10 -u 'Guest' -p '' -M spider_plus
 nxc smb 10.10.10.10 -u 'Guest' -p '' -M spider_plus -o DOWNLOAD_FLAG=True
 nxc smb 172.16.251.152 -u 'Guest' -p pass --get-file \\Windows\\Temp\\whoami.txt /tmp/whoami.txt
+
+# Enumerate user attributes and look for 'pass' string
+nxc ldap 10.129.55.196 -u michael.wrightson -p 'Cicada$M6Corpb*@Lp#nZp!8' --query "(sAMAccountName=*)" "*" | grep -i pass
 ```
 
 ### As anonymous user
