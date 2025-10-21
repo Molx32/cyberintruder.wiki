@@ -2,7 +2,11 @@
 ## NXC Cheat sheet
 ### As a Guest
 ```
-# Enumerate shares as Guest
+# Enumerate users
+nxc smb <target> -u 'Guest' -p '' --users
+nxc smb <target> -u 'Guest' -p '' --rid-brute
+
+# Enumerate shares
 nxc smb <target> -u 'Guest' -p '' --shares
 # List/download all files of all shares
 nxc smb <target> -u 'Guest' -p '' -M spider_plus
