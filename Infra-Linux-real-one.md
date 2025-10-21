@@ -1,5 +1,6 @@
 # Anonymous
 ## NXC Cheat sheet
+### As a Guest
 ```
 # Enumerate shares as Guest
 nxc smb <target> -u 'Guest' -p '' --shares
@@ -14,6 +15,12 @@ nxc smb <target> -u "Guest" -p '' --get-file '\\file.txt' /tmp/file.txt --share 
 nxc smb 10.10.10.10 -u 'Guest' -p '' -M spider_plus
 nxc smb 10.10.10.10 -u 'Guest' -p '' -M spider_plus -o DOWNLOAD_FLAG=True
 nxc smb 172.16.251.152 -u 'Guest' -p pass --get-file \\Windows\\Temp\\whoami.txt /tmp/whoami.txt
+```
+
+### As anonymous user
+Same as previous section, but with empty user.
+```
+nxc smb <target> -u '' -p '' --shares
 ```
 
 ### Rsync (871)
