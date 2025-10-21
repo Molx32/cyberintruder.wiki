@@ -4,6 +4,8 @@
 ```
 # Enumerate users
 nxc smb <target> -u 'Guest' -p '' --users
+
+# Enumerate various things
 nxc smb <target> -u 'Guest' -p '' --rid-brute
 
 # Enumerate shares
