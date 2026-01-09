@@ -24,6 +24,9 @@ rpcclient -U "" <target>
 - netshareenum
 - netshareenumall
 
+# MSSQL connection
+nxc mssql 10.129.232.128 -u 'sa' -p 'MSSQLP@ssw0rd!' --local-auth
+
 # Enumerate user attributes and look for 'pass' string
 nxc ldap 10.129.55.196 -u michael.wrightson -p 'Cicada$M6Corpb*@Lp#nZp!8' --query "(sAMAccountName=*)" "*" | grep -i pass
 ```
