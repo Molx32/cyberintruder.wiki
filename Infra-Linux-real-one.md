@@ -8,7 +8,7 @@ nxc smb <target> -u 'Guest' -p '' --users
 # Enumerate various things
 nxc smb <target> -u 'Guest' -p '' --rid-brute
 
-# Enumerate shares
+# Enumerate shares - NXC
 nxc smb <target> -u 'Guest' -p '' --shares
 # List/download all files of all shares
 nxc smb <target> -u 'Guest' -p '' -M spider_plus
@@ -17,10 +17,12 @@ nxc smb <target> -u 'Guest' -p '' -M spider_plus -o DOWNLOAD_FLAG=True
 nxc smb 172.16.251.152 -u user -p pass --get-file \\<target>\\ShareName\\filename.ext /tmp/whoami.txt
 nxc smb <target> -u "Guest" -p '' --get-file '\\file.txt' /tmp/file.txt --share <share>
 
-# List files in share (TODO)
-nxc smb 10.10.10.10 -u 'Guest' -p '' -M spider_plus
-nxc smb 10.10.10.10 -u 'Guest' -p '' -M spider_plus -o DOWNLOAD_FLAG=True
-nxc smb 10.129.55.196 -u 'Guest' -p '' --get-file '\\Backup_script.ps1' /tmp/backup_script.ps1 --share DEV
+# Enumerate shares - Other tools
+smbmap -H <target> -u Guest -p ''
+smbmap -H <target>
+rpcclient -U "" <target>
+- netshareenum
+- netshareenumall
 
 # Enumerate user attributes and look for 'pass' string
 nxc ldap 10.129.55.196 -u michael.wrightson -p 'Cicada$M6Corpb*@Lp#nZp!8' --query "(sAMAccountName=*)" "*" | grep -i pass
